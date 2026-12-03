@@ -1,0 +1,24 @@
+From 70c0a161b663e147064beeb8c3199fe743acbf52 Mon Sep 17 00:00:00 2001
+From: Daniele Ricci <daniele@casaricci.it>
+Date: Sun, 9 Feb 2025 17:32:07 +0100
+Subject: [PATCH 2/4] http: cope with very slow clients
+
+---
+ homeassistant/components/websocket_api/http.py | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/homeassistant/components/websocket_api/http.py b/homeassistant/components/websocket_api/http.py
+index be294784b52..22253f669a8 100644
+--- a/homeassistant/components/websocket_api/http.py
++++ b/homeassistant/components/websocket_api/http.py
+@@ -47,6 +47,7 @@ if TYPE_CHECKING:
+ CLOSE_MSG_TYPES = {WSMsgType.CLOSE, WSMsgType.CLOSED, WSMsgType.CLOSING}
+ AUTH_MESSAGE_TIMEOUT = 10  # seconds
+ CLOSE_TIMEOUT_AT_STOP = 0.25  # seconds
++AUTH_MESSAGE_TIMEOUT = 30  # seconds
+ 
+ 
+ _WS_LOGGER: Final = logging.getLogger(f"{__name__}.connection")
+-- 
+2.53.0
+

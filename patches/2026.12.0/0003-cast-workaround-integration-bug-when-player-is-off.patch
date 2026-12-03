@@ -1,0 +1,35 @@
+From 86a8a05de77cb8aa97e1f50cd619056cf5d66bb7 Mon Sep 17 00:00:00 2001
+From: Daniele Ricci <daniele@casaricci.it>
+Date: Sun, 16 Feb 2025 13:44:19 +0100
+Subject: [PATCH 3/4] cast: workaround integration bug when player is off
+
+https://github.com/home-assistant/core/issues/112644
+---
+ homeassistant/components/cast/media_player.py | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/homeassistant/components/cast/media_player.py b/homeassistant/components/cast/media_player.py
+index f8de0f48d3e..10027b2f9de 100644
+--- a/homeassistant/components/cast/media_player.py
++++ b/homeassistant/components/cast/media_player.py
+@@ -604,6 +604,8 @@ class CastMediaPlayerEntity(CastDevice, MediaPlayerEntity):
+     def media_pause(self) -> None:
+         """Send pause command."""
+         media_controller = self._media_controller()
++        if media_controller.status is None or media_controller.status.media_session_id is None:
++            return
+         media_controller.pause()
+ 
+     @api_error
+@@ -611,6 +613,8 @@ class CastMediaPlayerEntity(CastDevice, MediaPlayerEntity):
+     def media_stop(self) -> None:
+         """Send stop command."""
+         media_controller = self._media_controller()
++        if media_controller.status is None or media_controller.status.media_session_id is None:
++            return
+         media_controller.stop()
+ 
+     @api_error
+-- 
+2.53.0
+
